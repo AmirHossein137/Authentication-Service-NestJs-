@@ -22,6 +22,9 @@ export class RefreshToken {
   @Column({ type: 'timestamp', nullable: true })
   revokedAt: Date | null;
 
+  @Column()
+  expiresAt: Date;
+
   @ManyToOne(() => User, (user) => user.refreshTokens, {
     nullable: false,
     onDelete: 'CASCADE',

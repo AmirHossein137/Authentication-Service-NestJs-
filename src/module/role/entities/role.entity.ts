@@ -8,14 +8,18 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { Permission } from '../../permission/entities/permission.entity';
+import { User } from '../../users/entities/user.entity';
 
 @Entity()
 export class Role {
   @PrimaryGeneratedColumn()
   id: number;
 
-  @Column()
+  @Column({ unique: true })
   name: string;
+
+  @Column()
+  title: string;
 
   @CreateDateColumn()
   created_at: Date;
@@ -36,4 +40,7 @@ export class Role {
     },
   })
   permissions: Permission[];
+
+  @ManyToMany(() => User, (user) => user.roles)
+  users: User[];
 }

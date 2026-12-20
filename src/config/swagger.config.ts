@@ -28,6 +28,7 @@ export function setupSwagger(
 
   SwaggerModule.setup('api', app, documentFactory, {
     customSiteTitle: `${appName} api`,
+    swaggerUrl: '/api-json',
     swaggerOptions: {
       persistAuthorization: true,
     },

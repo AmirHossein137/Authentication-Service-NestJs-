@@ -10,6 +10,7 @@ import { FiltersModule } from './common/filters';
 import { PermissionModule } from './module/permission/permission.module';
 import { RoleModule } from './module/role/role.module';
 import { JwtAuthGuard } from './module/auth/guard/jwt.auth.guard';
+import { PermissionsGuard } from './module/auth/guard/permissions.guard';
 import { APP_GUARD } from '@nestjs/core';
 
 @Module({
@@ -33,6 +34,10 @@ import { APP_GUARD } from '@nestjs/core';
     {
       provide: APP_GUARD,
       useClass: JwtAuthGuard,
+    },
+    {
+      provide: APP_GUARD,
+      useClass: PermissionsGuard,
     },
   ],
 })

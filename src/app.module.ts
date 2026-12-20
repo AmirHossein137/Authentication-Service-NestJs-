@@ -9,6 +9,8 @@ import { databaseConfig } from './config/database.config';
 import { FiltersModule } from './common/filters';
 import { PermissionModule } from './module/permission/permission.module';
 import { RoleModule } from './module/role/role.module';
+import { JwtAuthGuard } from './module/auth/guard/jwt.auth.guard';
+import { APP_GUARD } from '@nestjs/core';
 
 @Module({
   imports: [
@@ -26,6 +28,12 @@ import { RoleModule } from './module/role/role.module';
     RoleModule,
   ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [
+    AppService,
+    {
+      provide: APP_GUARD,
+      useClass: JwtAuthGuard,
+    },
+  ],
 })
 export class AppModule {}
